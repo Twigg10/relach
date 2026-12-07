@@ -1,0 +1,244 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;color:#D7DAE0;font-family:'JetBrains Mono',monospace}
+@keyframes flick{0%,100%{opacity:1}50%{opacity:.35}}
+.sl{animation:sl 7s steps(1) infinite}.jit{animation:jit 7s steps(1) infinite}.flick{animation:flick 1.6s steps(2) infinite}
+@keyframes head{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-.8deg)}65%{transform:rotate(.6deg)}}
+@keyframes hairsway{0%,100%{transform:rotate(0deg) translateX(0)}50%{transform:rotate(.5deg) translateX(1px)}}
+.head{animation:head 10s ease-in-out infinite;transform-origin:50% 75%}.hairsway{animation:hairsway 6s ease-in-out infinite;transform-origin:50% 20%}
+@keyframes hl{0%,100%{transform:rotate(0deg) translate(0,0)}35%{transform:rotate(2.4deg) translate(-3px,-5px)}70%{transform:rotate(-1deg) translate(2px,-2px)}}
+@keyframes hr{0%,100%{transform:rotate(0deg) translate(0,0)}30%{transform:rotate(-2.2deg) translate(3px,-5px)}65%{transform:rotate(1.1deg) translate(-2px,-2px)}}
+.hairL{animation:hl 9s ease-in-out infinite;transform-origin:40% 20%}.hairR{animation:hr 10.5s ease-in-out infinite;transform-origin:60% 20%}
+@keyframes hfloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.012)}}
+@keyframes hglow{0%,100%{filter:brightness(1) saturate(1)}45%{filter:brightness(1.14) saturate(1.12)}47%{filter:brightness(.9)}49%{filter:brightness(1.18)}}
+@keyframes hblink{0%,93%,97%,100%{opacity:0}94%,96%{opacity:1}}
+@keyframes hiris{0%,92%,98%,100%{opacity:.9}94%,96%{opacity:0}50%{opacity:.55}}
+@keyframes hpulse{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.85)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.15)}}
+@keyframes hscan{0%{transform:translateY(30px);opacity:0}8%{opacity:.9}92%{opacity:.9}100%{transform:translateY(420px);opacity:0}}
+@keyframes hspin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes hspinr{from{transform:translate(-50%,-50%) rotate(360deg)}to{transform:translate(-50%,-50%) rotate(0deg)}}
+@keyframes hsheen{0%{background-position:150% 0}55%,100%{background-position:-50% 0}}
+@keyframes hmote{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+@keyframes hbeam{0%,100%{opacity:.55}50%{opacity:1}52%{opacity:.6}54%{opacity:.95}}
+@keyframes hlines{from{background-position:0 0}to{background-position:0 30px}}
+.hfloat{animation:hfloat 7s ease-in-out infinite}.hglow{animation:hglow 6s ease-in-out infinite}.hblink{animation:hblink 5s linear infinite}.hiris{animation:hiris 5s linear infinite}
+.hpulse{animation:hpulse 2.6s ease-in-out infinite}.hscan{animation:hscan 5s linear infinite}.hspin{animation:hspin 16s linear infinite}.hspinr{animation:hspinr 24s linear infinite}
+.hsheen{animation:hsheen 6s ease-in-out infinite}.hmote{animation:hmote linear infinite}.hbeam{animation:hbeam 3.4s ease-in-out infinite}.hlines{animation:hlines 2s linear infinite}
+@keyframes hrot{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes hrotr{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes hpx{0%{opacity:0;transform:translateY(6px)}30%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes hrefract{0%,100%{transform:translate(1.5px,0)}50%{transform:translate(-1.5px,1px)}}
+.hrot{animation:hrot 40s linear infinite}.hrotr{animation:hrotr 22s linear infinite}.hpx{animation:hpx linear infinite}.hrefract{animation:hrefract 4s ease-in-out infinite}
+@keyframes rglow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes rdash{to{stroke-dashoffset:-400}}
+.rglow{animation:rglow 7s ease-in-out infinite}.rdash{animation:rdash 30s linear infinite}
+.rb-robot{position:relative;width:330px;height:455px;animation:rbfloat 5s ease-in-out infinite}
+.rb-head{position:absolute;width:198px;height:270px;left:66px;top:0;border-radius:49% 49% 43% 43%/38% 38% 62% 62%;background:linear-gradient(110deg,#9eacba 0%,#e7edf3 18%,#ffffff 43%,#edf3f8 72%,#9baab9 100%);clip-path:polygon(20% 0%,80% 0%,94% 13%,100% 35%,96% 63%,85% 82%,68% 96%,50% 100%,32% 96%,15% 82%,4% 63%,0% 35%,6% 13%);box-shadow:inset 8px 5px 18px #fff,inset -12px -8px 22px #71869a66,0 0 35px #65baff22;z-index:5}
+.rb-hl{position:absolute;width:130px;height:60px;left:35px;top:8px;background:#fff;opacity:.45;filter:blur(20px);border-radius:50%}
+.rb-ear{position:absolute;top:105px;width:17px;height:42px;border-radius:50%;background:linear-gradient(90deg,#9eacba,#f8fcff);box-shadow:inset 0 0 7px #8294a6}
+.rb-ear.rb-l{left:-8px}.rb-ear.rb-r{right:-8px}
+.rb-brow{position:absolute;top:91px;width:55px;height:12px;border-top:3px solid #8799aa;border-radius:50%}
+.rb-brow.rb-l{left:24px;transform:rotate(-9deg)}.rb-brow.rb-r{right:24px;transform:rotate(9deg)}
+.rb-eye{position:absolute;top:106px;width:64px;height:36px;border-radius:50% 50% 45% 45%/55% 55% 45% 45%;background:#061b30;overflow:hidden;box-shadow:inset 0 0 8px #000,0 0 16px #37aaff77;clip-path:polygon(0 25%,15% 5%,50% 0,85% 5%,100% 25%,90% 75%,50% 100%,10% 75%);animation:rbblink 5.2s ease-in-out infinite}
+.rb-eye.rb-l{left:22px}.rb-eye.rb-r{right:22px}
+.rb-iris{position:absolute;width:24px;height:24px;top:6px;left:20px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#9deaff 20%,#22aaff 55%,#0754a9 100%);box-shadow:0 0 12px #27baff,0 0 25px #168bff;animation:rblook 9s ease-in-out infinite}
+.rb-pupil{position:absolute;width:9px;height:9px;top:7px;left:8px;border-radius:50%;background:#001323}
+.rb-spec{position:absolute;width:8px;height:5px;top:5px;left:14px;border-radius:50%;background:#fff}
+.rb-cheek{position:absolute;top:158px;width:48px;height:22px;border-radius:50%;background:#9fb5c8;filter:blur(14px);opacity:.35}
+.rb-cheek.rb-l{left:8px}.rb-cheek.rb-r{right:8px}
+.rb-nose{position:absolute;top:137px;left:88px;width:22px;height:36px;border-bottom:2px solid #aab9c7;border-radius:0 0 50% 50%;opacity:.65}
+.rb-lips{position:absolute;top:192px;left:73px;width:52px;height:12px;border-radius:0 0 50% 50%;border-bottom:2px solid #aab8c5}
+.rb-chin{position:absolute;left:76px;bottom:12px;width:46px;height:8px;border-bottom:1px solid #9eafbf;border-radius:50%;opacity:.55}
+.rb-neck{position:absolute;width:68px;height:88px;left:131px;top:235px;background:linear-gradient(90deg,#9baab8,#ffffff 45%,#a7b6c5);z-index:2}
+.rb-shoulders{position:absolute;width:310px;height:155px;top:310px;left:9px;border-radius:50% 50% 0 0/35% 35% 0 0;background:linear-gradient(110deg,#8495a6 0%,#e8f0f6 28%,#ffffff 50%,#a3b3c2 100%);box-shadow:inset 0 12px 20px #ffffffaa,0 -8px 30px #68baff22;z-index:3;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+.rb-shoulders::before{content:"";position:absolute;width:90px;height:2px;top:45px;left:110px;background:#62c9ff;box-shadow:0 0 12px #24aaff;opacity:.7}
+@keyframes rbfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes rbblink{0%,46%,50%,100%{height:36px}48%{height:2px}}
+@keyframes rblook{0%,20%{transform:translate(0,0)}28%,45%{transform:translate(-4px,1px)}53%,72%{transform:translate(4px,-1px)}80%,100%{transform:translate(0,0)}}
+/* states */
+body.listen .hrot{animation-duration:12s} body.listen .hrotr{animation-duration:7s} body.listen .rglow{animation-duration:2s}
+body.listen .rb-iris{box-shadow:0 0 18px #6fd0ff,0 0 40px #168bff;filter:brightness(1.25)}
+body.listen .rb-eye{box-shadow:inset 0 0 8px #000,0 0 26px #37aaffcc}
+body.think .hspin{animation-duration:4s} body.think .hpx{animation-duration:1.6s!important} body.think .rb-iris{animation-duration:2.4s}
+body.talk .rb-lips{animation:rbtalk .28s ease-in-out infinite alternate}
+body.talk .rb-shoulders::before{animation:rbline .5s ease-in-out infinite alternate}
+@keyframes rbtalk{from{height:12px;transform:scaleX(1)}to{height:20px;transform:scaleX(.9)}}
+@keyframes rbline{from{opacity:.4}to{opacity:1;box-shadow:0 0 18px #24aaff}}
+/* low power: freeze animations */
+body.low *{animation-play-state:paused!important}
+</style></head>
+<body class="idle">
+<div id="area" style="position: absolute; inset: 0; overflow: hidden">
+        <div id="stage" style="position: absolute; left: 50%; top: 50%; width: 450px; height: 450px; transform: translate(-50%,-50%)">
+          <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+          <div class="rglow" style="position: absolute; left: 53.91%; top: 40.43%; width: 105%; height: 105%; transform: translate(-50%,-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(140,210,255,0) 52%, rgba(140,210,255,0.16) 66%, rgba(90,170,240,0.08) 80%, rgba(0,0,0,0) 100%)"></div>
+          <svg class="hspinr" viewBox="0 0 200 200" style="position: absolute; left: 53.91%; top: 40.43%; width: 96%; height: 96%; transform: translate(-50%,-50%); overflow: visible; animation-duration: 48s; filter: drop-shadow(0 0 5px rgba(235,242,250,0.7))">
+<circle cx="100" cy="100" r="97" fill="none" stroke="rgba(235,242,250,0.55)" stroke-width="0.6" stroke-dasharray="1 5"/>
+<path d="M 100 3 A 97 97 0 0 1 168.6 31.4" fill="none" stroke="rgba(235,242,250,0.85)" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 100 197 A 97 97 0 0 1 31.4 168.6" fill="none" stroke="rgba(235,242,250,0.85)" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 193 100 A 93 93 0 0 1 186 136" fill="none" stroke="rgba(235,242,250,0.6)" stroke-width="3" stroke-linecap="butt"/>
+<path d="M 7 100 A 93 93 0 0 1 14 64" fill="none" stroke="rgba(235,242,250,0.6)" stroke-width="3" stroke-linecap="butt"/>
+</svg>
+          <svg viewBox="0 0 200 200" style="position: absolute; left: 53.91%; top: 40.43%; width: 76%; height: 76%; transform: translate(-50%,-50%); overflow: visible; opacity: .7"><circle class="rdash" cx="100" cy="100" r="98" fill="none" stroke="rgba(235,242,250,0.6)" stroke-width="0.7" stroke-dasharray="18 6 2 6"/></svg>
+          <svg class="hspin" viewBox="0 0 200 200" style="position: absolute; left: 53.91%; top: 40.43%; width: 101%; height: 101%; transform: translate(-50%,-50%); overflow: visible; animation-duration: 90s"><g stroke="rgba(235,242,250,0.45)" stroke-width="0.6"><line x1="100" y1="1" x2="100" y2="9" transform="rotate(0 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(5 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(10 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(15 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(20 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(25 100 100)"/><line x1="100" y1="1" x2="100" y2="9" transform="rotate(30 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(35 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(40 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(45 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(50 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(55 100 100)"/><line x1="100" y1="1" x2="100" y2="9" transform="rotate(60 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(65 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(115 100 100)"/><line x1="100" y1="1" x2="100" y2="9" transform="rotate(120 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(125 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(130 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(135 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(140 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(145 100 100)"/><line x1="100" y1="1" x2="100" y2="9" transform="rotate(150 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(155 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(160 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(165 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(170 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(175 100 100)"/><line x1="100" y1="1" x2="100" y2="9" transform="rotate(180 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(185 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(190 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(195 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(200 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(205 100 100)"/><line x1="100" y1="1" x2="100" y2="9" transform="rotate(210 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(215 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(220 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(225 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(230 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(235 100 100)"/><line x1="100" y1="1" x2="100" y2="9" transform="rotate(240 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(245 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(295 100 100)"/><line x1="100" y1="1" x2="100" y2="9" transform="rotate(300 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(305 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(310 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(315 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(320 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(325 100 100)"/><line x1="100" y1="1" x2="100" y2="9" transform="rotate(330 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(335 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(340 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(345 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(350 100 100)"/><line x1="100" y1="1" x2="100" y2="5" transform="rotate(355 100 100)"/></g></svg>
+          <span class="hpx" style="position: absolute; left: 39.27%; top: 69.69%; width: 3px; height: 3px; background: rgba(150,215,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 4.8s; animation-delay: -0.4s"></span>
+          <span class="hpx" style="position: absolute; left: 23.27%; top: 39.00%; width: 5px; height: 5px; background: rgba(185,230,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 4.3s; animation-delay: -3.9s"></span>
+          <span class="hpx" style="position: absolute; left: 91.35%; top: 55.01%; width: 3px; height: 3px; background: rgba(120,200,255,0.85); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 5.5s; animation-delay: -2.8s"></span>
+          <span class="hpx" style="position: absolute; left: 84.41%; top: 35.85%; width: 3px; height: 3px; background: rgba(185,230,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 4.0s; animation-delay: -0.8s"></span>
+          <span class="hpx" style="position: absolute; left: 37.86%; top: 82.14%; width: 3px; height: 3px; background: rgba(150,215,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 4.8s; animation-delay: -3.8s"></span>
+          <span class="hpx" style="position: absolute; left: 82.60%; top: 52.37%; width: 3px; height: 3px; background: rgba(185,230,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 6.2s; animation-delay: -3.3s"></span>
+          <span class="hpx" style="position: absolute; left: 86.28%; top: 23.54%; width: 3px; height: 3px; background: rgba(150,215,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 3.8s; animation-delay: -2.1s"></span>
+          <span class="hpx" style="position: absolute; left: 17.74%; top: 41.54%; width: 5px; height: 5px; background: rgba(185,230,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 3.9s; animation-delay: -2.9s"></span>
+          <span class="hpx" style="position: absolute; left: 55.38%; top: 7.73%; width: 5px; height: 5px; background: rgba(185,230,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 6.9s; animation-delay: -0.5s"></span>
+          <span class="hpx" style="position: absolute; left: 12.62%; top: 24.66%; width: 4px; height: 4px; background: rgba(185,230,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 5.6s; animation-delay: -4.1s"></span>
+          <span class="hpx" style="position: absolute; left: 10.49%; top: 52.69%; width: 4px; height: 4px; background: rgba(185,230,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 3.7s; animation-delay: -4.9s"></span>
+          <span class="hpx" style="position: absolute; left: 25.08%; top: 2.21%; width: 5px; height: 5px; background: rgba(185,230,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 6.6s; animation-delay: -2.4s"></span>
+          <span class="hpx" style="position: absolute; left: 87.81%; top: 27.17%; width: 3px; height: 3px; background: rgba(185,230,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 4.3s; animation-delay: -2.0s"></span>
+          <span class="hpx" style="position: absolute; left: 51.20%; top: 3.37%; width: 5px; height: 5px; background: rgba(150,215,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 5.1s; animation-delay: -3.8s"></span>
+          <span class="hpx" style="position: absolute; left: 87.17%; top: 10.50%; width: 4px; height: 4px; background: rgba(120,200,255,0.85); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 7.0s; animation-delay: -4.8s"></span>
+          <span class="hpx" style="position: absolute; left: 28.95%; top: 63.74%; width: 3px; height: 3px; background: rgba(150,215,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 4.3s; animation-delay: -1.6s"></span>
+          <span class="hpx" style="position: absolute; left: 13.49%; top: 44.26%; width: 4px; height: 4px; background: rgba(185,230,255,0.9); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 4.0s; animation-delay: -3.7s"></span>
+          <span class="hpx" style="position: absolute; left: 26.35%; top: 17.68%; width: 3px; height: 3px; background: rgba(120,200,255,0.85); box-shadow: 0 0 6px rgba(120,200,255,0.8); animation-duration: 5.1s; animation-delay: -6.1s"></span>
+          </div>
+          <div aria-hidden="true" style="position: absolute; inset: 0">
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 71.71%; top: 69.90%; width: 6px; height: 6px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.9s; animation-delay: -5.5s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 64.34%; top: 3.17%; width: 5px; height: 5px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.0s; animation-delay: -5.3s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 76.72%; top: 40.88%; width: 5px; height: 5px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.3s; animation-delay: -1.4s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 55.87%; top: 57.53%; width: 3px; height: 3px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 7.0s; animation-delay: -1.8s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 76.63%; top: 18.17%; width: 3px; height: 3px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.2s; animation-delay: -2.1s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 27.56%; top: 5.45%; width: 3px; height: 3px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.0s; animation-delay: -6.4s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 57.31%; top: 31.80%; width: 3px; height: 3px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.6s; animation-delay: -5.9s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 40.40%; top: 18.01%; width: 7px; height: 7px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.3s; animation-delay: -5.6s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 35.83%; top: 6.31%; width: 6px; height: 6px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.5s; animation-delay: -3.7s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 61.52%; top: 26.25%; width: 3px; height: 3px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.2s; animation-delay: -0.3s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 33.12%; top: 40.25%; width: 4px; height: 4px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.1s; animation-delay: -1.2s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 73.37%; top: 70.04%; width: 4px; height: 4px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.0s; animation-delay: -3.1s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 53.71%; top: 23.64%; width: 5px; height: 5px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.2s; animation-delay: -2.6s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 60.31%; top: 53.91%; width: 4px; height: 4px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.4s; animation-delay: -2.8s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 49.52%; top: 52.03%; width: 3px; height: 3px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.1s; animation-delay: -4.4s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 39.92%; top: 9.63%; width: 6px; height: 6px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.6s; animation-delay: -0.1s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 84.16%; top: 33.10%; width: 4px; height: 4px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.0s; animation-delay: -2.3s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 70.53%; top: 33.54%; width: 5px; height: 5px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.8s; animation-delay: -4.1s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 53.32%; top: 29.79%; width: 4px; height: 4px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.4s; animation-delay: -2.4s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 71.63%; top: 44.29%; width: 4px; height: 4px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.5s; animation-delay: -2.5s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 62.69%; top: 51.68%; width: 6px; height: 6px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.2s; animation-delay: -6.0s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 28.47%; top: 6.01%; width: 4px; height: 4px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.8s; animation-delay: -0.7s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 44.24%; top: 51.09%; width: 4px; height: 4px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.9s; animation-delay: -0.7s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 40.08%; top: 42.42%; width: 5px; height: 5px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.6s; animation-delay: -2.0s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 43.95%; top: 49.34%; width: 6px; height: 6px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.1s; animation-delay: -4.7s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 53.98%; top: 84.59%; width: 4px; height: 4px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.7s; animation-delay: -1.7s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 59.23%; top: 27.78%; width: 3px; height: 3px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.6s; animation-delay: -5.7s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 29.63%; top: 11.03%; width: 3px; height: 3px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.6s; animation-delay: -6.1s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 33.50%; top: 35.48%; width: 4px; height: 4px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.5s; animation-delay: -5.7s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 64.14%; top: 27.92%; width: 6px; height: 6px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.4s; animation-delay: -3.5s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 53.61%; top: 29.80%; width: 3px; height: 3px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.9s; animation-delay: -6.6s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 55.25%; top: 25.43%; width: 6px; height: 6px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.0s; animation-delay: -2.1s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 49.91%; top: 49.72%; width: 4px; height: 4px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.2s; animation-delay: -0.7s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 46.14%; top: 66.63%; width: 5px; height: 5px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.8s; animation-delay: -6.3s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 31.36%; top: 24.13%; width: 6px; height: 6px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.9s; animation-delay: -4.8s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 44.95%; top: 13.72%; width: 5px; height: 5px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.3s; animation-delay: -1.3s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 75.89%; top: 37.28%; width: 4px; height: 4px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.4s; animation-delay: -6.5s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 89.45%; top: 57.72%; width: 7px; height: 7px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.0s; animation-delay: -0.4s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 38.75%; top: 8.93%; width: 4px; height: 4px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.5s; animation-delay: -6.5s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 87.36%; top: 45.62%; width: 3px; height: 3px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.1s; animation-delay: -2.9s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 33.32%; top: 54.23%; width: 7px; height: 7px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.6s; animation-delay: -4.7s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 59.97%; top: 82.64%; width: 6px; height: 6px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.1s; animation-delay: -5.8s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 31.78%; top: 62.67%; width: 3px; height: 3px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.5s; animation-delay: -1.7s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 33.53%; top: 5.15%; width: 6px; height: 6px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.0s; animation-delay: -0.6s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 29.72%; top: 61.09%; width: 7px; height: 7px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.6s; animation-delay: -5.6s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 79.44%; top: 15.62%; width: 3px; height: 3px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.3s; animation-delay: -4.9s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 88.55%; top: 27.85%; width: 4px; height: 4px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 7.0s; animation-delay: -5.8s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 22.39%; top: 54.21%; width: 4px; height: 4px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.0s; animation-delay: -0.3s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 45.87%; top: 56.62%; width: 7px; height: 7px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.6s; animation-delay: -3.5s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 56.46%; top: 74.52%; width: 6px; height: 6px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.6s; animation-delay: -4.3s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 32.54%; top: 55.32%; width: 6px; height: 6px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.7s; animation-delay: -2.3s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 44.92%; top: 31.98%; width: 3px; height: 3px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.4s; animation-delay: -2.6s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 69.67%; top: 24.44%; width: 3px; height: 3px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.6s; animation-delay: -3.9s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 9.83%; top: 54.59%; width: 5px; height: 5px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.4s; animation-delay: -4.8s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 12.95%; top: 52.35%; width: 4px; height: 4px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.5s; animation-delay: -1.5s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 66.57%; top: 15.04%; width: 3px; height: 3px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.8s; animation-delay: -4.2s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 37.56%; top: 35.02%; width: 7px; height: 7px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.5s; animation-delay: -6.9s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 43.69%; top: 34.75%; width: 7px; height: 7px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.6s; animation-delay: -3.5s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 25.25%; top: 35.70%; width: 4px; height: 4px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.7s; animation-delay: -2.3s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 62.26%; top: 52.10%; width: 4px; height: 4px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.6s; animation-delay: -6.9s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 65.86%; top: 9.12%; width: 3px; height: 3px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.7s; animation-delay: -5.7s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 52.55%; top: 51.06%; width: 3px; height: 3px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 4.1s; animation-delay: -1.5s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 45.90%; top: 46.18%; width: 3px; height: 3px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.2s; animation-delay: -4.1s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 40.70%; top: 7.21%; width: 5px; height: 5px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.3s; animation-delay: -1.2s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 56.23%; top: 50.21%; width: 4px; height: 4px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.1s; animation-delay: -4.4s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 12.72%; top: 45.93%; width: 4px; height: 4px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.6s; animation-delay: -2.2s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 61.72%; top: 77.16%; width: 5px; height: 5px; background: rgba(120,190,255,0.85); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 6.9s; animation-delay: -4.3s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 95.32%; top: 24.90%; width: 7px; height: 7px; background: rgba(170,225,255,0.9); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.0s; animation-delay: -4.5s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 29.88%; top: 20.04%; width: 7px; height: 7px; background: rgba(60,120,220,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 5.6s; animation-delay: -5.9s"></span>
+            <span aria-hidden="true" class="hpx" style="position: absolute; left: 80.30%; top: 28.42%; width: 4px; height: 4px; background: rgba(90,160,255,0.7); box-shadow: 0 0 6px rgba(110,180,255,0.7); animation-duration: 3.9s; animation-delay: -3.4s"></span>
+          </div>
+          <img aria-hidden="true" class="hrot" src="holo_rings.webp" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 53.91% 40.43%; mix-blend-mode: screen; filter: grayscale(1) brightness(1.35) drop-shadow(0 0 6px rgba(255,255,255,0.35))">
+          <img aria-hidden="true" class="hrotr" src="holo_rings.webp" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 53.91% 40.43%; mix-blend-mode: screen; filter: grayscale(1) brightness(1.35) drop-shadow(0 0 6px rgba(255,255,255,0.35)); opacity: 0.55; -webkit-mask-image: radial-gradient(circle at 53.91% 40.43%, rgba(0,0,0,0) 30%, #000 34%, #000 40%, rgba(0,0,0,0) 44%); mask-image: radial-gradient(circle at 53.91% 40.43%, rgba(0,0,0,0) 30%, #000 34%, #000 40%, rgba(0,0,0,0) 44%)">
+          <div aria-hidden="true" class="hbeam" style="position: absolute; left: 50%; bottom: 6%; width: 64%; height: 46%; transform: translateX(-50%); background: linear-gradient(0deg, rgba(110,190,255,0.32), rgba(110,190,255,0)); clip-path: polygon(42% 100%, 58% 100%, 100% 0, 0 0)"></div>
+          <div aria-hidden="true" class="hspin" style="position: absolute; left: 53.91%; top: 40.43%; width: 86.96%; height: 86.96%; transform: translate(-50%,-50%); border-radius: 50%; border: 1px solid rgba(0,0,0,0); border-top: 2px solid rgba(255,255,255,0.8); border-left: 1px solid rgba(255,255,255,0.25); filter: drop-shadow(0 0 6px rgba(110,180,255,0.9)); animation-delay: 0s"></div>
+          <div aria-hidden="true" class="hspin" style="position: absolute; left: 53.91%; top: 40.43%; width: 65.22%; height: 65.22%; transform: translate(-50%,-50%); border-radius: 50%; border: 1px solid rgba(0,0,0,0); border-bottom: 2px solid rgba(255,255,255,0.65); filter: drop-shadow(0 0 4px rgba(110,180,255,0.8)); animation-duration: 11s; animation-delay: 0s"></div>
+          <div aria-hidden="true" style="position: absolute; left: 52px; top: 60px; width: 380px; height: 380px; border-radius: 50%; background: #168fff; filter: blur(110px); opacity: .16"></div>
+          <div role="img" aria-label="კერამიკული თეთრი რობოტი ასისტენტი" style="position: absolute; left: 113px; top: 76px; width: 330px; height: 455px; transform: scale(.78); transform-origin: 0 0">
+            <div class="rb-robot">
+              <div class="rb-head">
+                <div class="rb-hl"></div>
+                <span class="rb-ear rb-l"></span><span class="rb-ear rb-r"></span>
+                <span class="rb-brow rb-l"></span><span class="rb-brow rb-r"></span>
+                <div class="rb-eye rb-l"><div class="rb-iris"><span class="rb-pupil"></span></div><span class="rb-spec"></span></div>
+                <div class="rb-eye rb-r"><div class="rb-iris"><span class="rb-pupil"></span></div><span class="rb-spec"></span></div>
+                <span class="rb-cheek rb-l"></span><span class="rb-cheek rb-r"></span>
+                <span class="rb-nose"></span>
+                <span class="rb-lips"></span>
+                <span class="rb-chin"></span>
+              </div>
+              <div class="rb-neck"></div>
+              <div class="rb-shoulders"></div>
+            </div>
+          </div>
+                    <span aria-hidden="true" class="hmote" style="position: absolute; left: 32.91%; top: 61.58%; width: 2.1px; height: 2.1px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 6.4s; animation-delay: -3.0s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 21.66%; top: 26.95%; width: 2.9px; height: 2.9px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 5.0s; animation-delay: -6.1s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 82.32%; top: 56.76%; width: 2.9px; height: 2.9px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 5.9s; animation-delay: -2.9s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 27.21%; top: 67.49%; width: 3.0px; height: 3.0px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 6.1s; animation-delay: -2.1s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 61.18%; top: 30.26%; width: 2.8px; height: 2.8px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 6.4s; animation-delay: -5.6s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 19.41%; top: 82.53%; width: 2.3px; height: 2.3px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 6.9s; animation-delay: -1.0s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 63.96%; top: 86.16%; width: 2.2px; height: 2.2px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 7.2s; animation-delay: -4.4s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 78.41%; top: 83.40%; width: 1.7px; height: 1.7px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 4.5s; animation-delay: -6.3s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 80.36%; top: 54.53%; width: 2.6px; height: 2.6px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 5.2s; animation-delay: -3.9s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 42.56%; top: 48.97%; width: 2.5px; height: 2.5px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 6.3s; animation-delay: -0.8s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 61.87%; top: 86.67%; width: 3.0px; height: 3.0px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 8.0s; animation-delay: -2.6s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 28.03%; top: 82.22%; width: 3.1px; height: 3.1px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 7.6s; animation-delay: -3.4s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 63.94%; top: 39.86%; width: 2.9px; height: 2.9px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 6.3s; animation-delay: -5.7s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 21.53%; top: 81.78%; width: 3.2px; height: 3.2px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 4.4s; animation-delay: -1.6s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 44.16%; top: 35.92%; width: 2.0px; height: 2.0px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 7.1s; animation-delay: -1.0s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 20.27%; top: 66.17%; width: 1.6px; height: 1.6px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 6.9s; animation-delay: -5.4s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 74.84%; top: 90.04%; width: 2.4px; height: 2.4px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 8.0s; animation-delay: -5.5s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 22.41%; top: 65.20%; width: 1.6px; height: 1.6px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 4.8s; animation-delay: -4.7s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 57.20%; top: 36.27%; width: 1.6px; height: 1.6px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 7.5s; animation-delay: -5.5s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 79.91%; top: 84.56%; width: 2.1px; height: 2.1px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 5.8s; animation-delay: -3.8s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 59.38%; top: 64.93%; width: 2.5px; height: 2.5px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 6.5s; animation-delay: -0.5s"></span>
+          <span aria-hidden="true" class="hmote" style="position: absolute; left: 50.46%; top: 54.21%; width: 2.7px; height: 2.7px; border-radius: 50%; background: #CFEFFF; box-shadow: 0 0 6px #8FD3FF; animation-duration: 5.0s; animation-delay: -5.6s"></span>
+        </div>
+
+        <span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-left: 2px solid rgba(150,205,255,0.7); border-top: 2px solid rgba(150,205,255,0.7)"></span>
+        <span aria-hidden="true" style="position: absolute; right: 0; top: 0; width: 22px; height: 22px; border-right: 2px solid rgba(150,205,255,0.7); border-top: 2px solid rgba(150,205,255,0.7)"></span>
+        <div aria-hidden="true" style="position: absolute; left: 10px; top: 32px; display: flex; flex-direction: column; gap: 4px; font-size: 10px; letter-spacing: 1px; color: rgba(150,205,255,0.8)">
+          <span><span class="flick">●</span> SYS ONLINE</span>
+          <span style="color: rgba(150,205,255,0.5)">VOICE · EN-US</span>
+          <span style="color: rgba(150,205,255,0.5)">MODE · <span id="mode">IDLE</span>
+        </div>
+        <div aria-hidden="true" style="position: absolute; right: 10px; top: 32px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 10px; letter-spacing: 1px; color: rgba(150,205,255,0.5)">
+          <span style="color: rgba(150,205,255,0.8)">ASSISTANT v5.2</span>
+          <span>CORE 98%</span>
+          <span>LINK ▮▮▮▮▯</span>
+        </div>
+      </div>
+<script>
+function fit(){var a=document.getElementById('area'),st=document.getElementById('stage');
+var k=Math.min(a.clientWidth/450,a.clientHeight/450);st.style.transform='translate(-50%,-50%) scale('+k+')';}
+window.addEventListener('resize',fit);fit();
+function setState(s){var low=document.body.classList.contains('low');document.body.className=s+(low?' low':'');
+var m=document.getElementById('mode');if(m)m.textContent=({idle:'IDLE',listen:'LISTEN',think:'THINK',talk:'TALK'}[s]||s.toUpperCase());}
+function setLow(on){document.body.classList.toggle('low',!!on);}
+</script>
+</body></html>
